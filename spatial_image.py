@@ -435,8 +435,6 @@ class SpatialImageTYXCDataClass(SpatialImageTYXDataClass):
             c_coords = np.arange(data.shape[3])
 
         c_axis_name = "c"
-        if axis_names is not None and "c" in axis_names:
-            c_axis_name = axis_names["c"]
 
         c_axis_units = ""
         if axis_units is not None and "c" in axis_units:
