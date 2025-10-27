@@ -935,7 +935,7 @@ class SpatialImageCZYXDataClass(SpatialImageDataClass):
 
         if translation is None:
             translation = {"z": 0.0, "y": 0.0, "x": 0.0}
-        
+    
         z_axis_name = "z"
         if axis_names and "z" in axis_names:
             z_axis_name = axis_names["z"]
@@ -955,7 +955,7 @@ class SpatialImageCZYXDataClass(SpatialImageDataClass):
         if axis_units and "x" in axis_units:
             x_axis_units = axis_units["x"]
         self.x = XAxis(
-            np.arange(data.shape[3], dtype=np.float64) * scale["x"] + translation["x"],
+            np.arange(data.shape[3], dtype=np.float64) / scale["x"] + translation["x"],
             long_name=x_axis_name,
             units=x_axis_units,
         )
