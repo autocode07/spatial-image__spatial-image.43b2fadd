@@ -238,32 +238,65 @@ class SpatialImageTXCDataClass(SpatialImageTXDataClass):
     data: Data[Tuple[T, X, C], Any]
     c: Coordof[CAxis]
 
-    def __init__(
-        self,
-        data,
-        scale: Optional[Union[Mapping[Hashable, float]]] = None,
-        translation: Optional[Union[Mapping[Hashable, float]]] = None,
-        name: str = default_name,
-        axis_names: Optional[Union[Mapping[Hashable, str]]] = None,
-        axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
-        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]] = None,
-        c_coords: Optional[Sequence[Union[AllInteger, str]]] = None,
-    ):
-        super().__init__(
-            data, scale, translation, name, axis_names, axis_units, t_coords
-        )
+    def __init__(self, data, scale: Optional[Union[Mapping[Hashable, float]]]=
+        None, translation: Optional[Union[Mapping[Hashable, float]]]=None, name:
+        str=default_name, axis_names: Optional[Union[Mapping[Hashable, str]]]=
+        None, axis_units: Optional[Union[Mapping[Hashable, str]]]=None,
+        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]
+        ]=None, c_coords: Optional[Sequence[Union[AllInteger, str]]]=None):
+        super().__init__(name)
+        self.data = data
+
+        if scale is None:
+            scale = {"y": 1.0, "x": 1.0}
+
+        if translation is None:
+            translation = {"y": 0.0, "x": 0.0}
+
+        t_axis_name = "t"
+        if axis_names and "t" in axis_names:
+            t_axis_name = axis_names["t"]
+        t_axis_units = ""
+        if axis_units and "t" in axis_units:
+            t_axis_units = axis_units["t"]
+        if t_coords is None:
+            t_coords = np.arange(data.shape[0])
+        self.t = TAxis(t_coords, t_axis_name, t_axis_units)
+
         if c_coords is None:
-            c_coords = np.arange(data.shape[2])
+            c_coords = np.arange(data.shape[1])
 
         c_axis_name = "c"
         if axis_names is not None and "c" in axis_names:
             c_axis_name = axis_names["c"]
-
         c_axis_units = ""
-        if axis_units is not None and "c" in axis_units:
+        if axis_units and "c" in axis_units:
             c_axis_units = axis_units["c"]
-
         self.c = CAxis(c_coords, c_axis_name, c_axis_units)
+
+        y_axis_name = "y"
+        if axis_names and "y" in axis_names:
+            y_axis_name = axis_names["y"]
+        y_axis_units = ""
+        if axis_units and "y" in axis_units:
+            y_axis_units = axis_units["y"]
+        self.y = YAxis(
+            np.arange(data.shape[2], dtype=np.float64) * scale["y"] + translation["y"],
+            long_name=y_axis_name,
+            units=y_axis_units,
+        )
+
+        x_axis_name = "x"
+        if axis_names and "x" in axis_names:
+            x_axis_name = axis_names["x"]
+        x_axis_units = ""
+        if axis_units and "x" in axis_units:
+            x_axis_units = axis_units["x"]
+        self.x = XAxis(
+            np.arange(data.shape[3], dtype=np.float64) * scale["x"] + translation["x"],
+            long_name=x_axis_name,
+            units=x_axis_units,
+        )
 
 
 @dataclass(init=False)
