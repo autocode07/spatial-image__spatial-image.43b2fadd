@@ -45,10 +45,11 @@ class TAxis:
 
 
 @dataclass
+@dataclass
 class XAxis:
     data: Data[X, np.float64]
-    long_name: Attr[str] = "x"
-    units: Attr[str] = ""
+    long_name: Attr[str] = 'x'
+    units: Attr[str] = ''
 
 
 @dataclass
