@@ -1096,14 +1096,6 @@ def is_spatial_image(image: Any) -> bool:
     if not set(image.dims).issubset(_supported_dims):
         return False
 
-    for dim in _spatial_dims.intersection(image.dims):
-        if not image.coords[dim].dtype == np.float64:
-            return False
-
-        diff = np.diff(image.coords[dim])
-        if not np.allclose(diff, diff[0]):
-            return False
-
     if "t" in image.dims:
         t_coord = image.coords["t"]
         if (
