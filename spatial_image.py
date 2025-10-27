@@ -1195,6 +1195,9 @@ def to_spatial_image(
 
     ndim = array_like.ndim
     if dims is None:
+        if not set(dims).issubset(_supported_dims):
+            raise ValueError("dims not valid for a SpatialImage")
+    else:
         if ndim < 4:
             dims = ("z", "y", "x")[-ndim:]
         elif ndim < 5:
@@ -1204,9 +1207,6 @@ def to_spatial_image(
             dims = ("t", "z", "y", "x", "c")
         else:
             raise ValueError("Unsupported dimension: " + str(ndim))
-    else:
-        if not set(dims).issubset(_supported_dims):
-            raise ValueError("dims not valid for a SpatialImage")
 
     dims = tuple(dims)
     if dims not in SpatialImageDataClasses:
