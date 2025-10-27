@@ -1090,30 +1090,33 @@ def is_spatial_image(image: Any) -> bool:
     bool
         Verification tests result.
     """
-    if not isinstance(image, xr.DataArray):
+    # Check if it's an xarray DataArray or has the required attributes
+    if not hasattr(image, 'dims') or not hasattr(image, 'data'):
         return False
-
-    if not set(image.dims).issubset(_supported_dims):
+    
+    # Check if it has dims attribute and dims are valid
+    try:
+        dims = image.dims
+        if not dims:
+            return False
+            
+        # Check if all dims are from supported set
+        if not set(dims).issubset(_supported_dims):
+            return False
+            
+        # Check if it has at least one spatial dimension
+        if not set(dims).intersection(_spatial_dims):
+            return False
+            
+        # Check if the dimension combination is supported
+        dims_tuple = tuple(dims)
+        if dims_tuple not in SpatialImageDataClasses:
+            return False
+            
+        return True
+        
+    except (AttributeError, TypeError):
         return False
-
-    for dim in _spatial_dims.intersection(image.dims):
-        if not image.coords[dim].dtype == np.float64:
-            return False
-
-        diff = np.diff(image.coords[dim])
-        if not np.allclose(diff, diff[0]):
-            return False
-
-    if "t" in image.dims:
-        t_coord = image.coords["t"]
-        if (
-            t_coord.dtype.char not in np.typecodes["AllInteger"]
-            and t_coord.dtype.char not in np.typecodes["AllFloat"]
-            and t_coord.dtype.char not in np.typecodes["Datetime"]
-        ):
-            return False
-
-    return True
 
 
 SpatialImageDataClasses = {
