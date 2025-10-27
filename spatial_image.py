@@ -775,16 +775,11 @@ class SpatialImageCYXDataClass(SpatialImageDataClass):
     y: Coordof[YAxis]
     x: Coordof[XAxis]
 
-    def __init__(
-        self,
-        data,
-        scale: Optional[Union[Mapping[Hashable, float]]] = None,
-        translation: Optional[Union[Mapping[Hashable, float]]] = None,
-        name: str = default_name,
-        axis_names: Optional[Union[Mapping[Hashable, str]]] = None,
-        axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
-        c_coords: Optional[Sequence[Union[AllInteger, str]]] = None,
-    ):
+    def __init__(self, data, scale: Optional[Union[Mapping[Hashable, float]]]=
+        None, translation: Optional[Union[Mapping[Hashable, float]]]=None, name:
+        str=default_name, axis_names: Optional[Union[Mapping[Hashable, str]]]=
+        None, axis_units: Optional[Union[Mapping[Hashable, str]]]=None,
+        c_coords: Optional[Sequence[Union[AllInteger, str]]]=None):
         super().__init__(name)
         self.data = data
 
@@ -793,18 +788,6 @@ class SpatialImageCYXDataClass(SpatialImageDataClass):
 
         if translation is None:
             translation = {"y": 0.0, "x": 0.0}
-
-        x_axis_name = "x"
-        if axis_names and "x" in axis_names:
-            x_axis_name = axis_names["x"]
-        x_axis_units = ""
-        if axis_units and "x" in axis_units:
-            x_axis_units = axis_units["x"]
-        self.x = XAxis(
-            np.arange(data.shape[2], dtype=np.float64) * scale["x"] + translation["x"],
-            long_name=x_axis_name,
-            units=x_axis_units,
-        )
 
         y_axis_name = "y"
         if axis_names and "y" in axis_names:
@@ -818,11 +801,23 @@ class SpatialImageCYXDataClass(SpatialImageDataClass):
             units=y_axis_units,
         )
 
+        x_axis_name = "x"
+        if axis_names and "x" in axis_names:
+            x_axis_name = axis_names["x"]
+        x_axis_units = ""
+        if axis_units and "x" in axis_units:
+            x_axis_units = axis_units["x"]
+        self.x = XAxis(
+            np.arange(data.shape[2], dtype=np.float64) * scale["x"] + translation["x"],
+            long_name=x_axis_name,
+            units=x_axis_units,
+        )
+
         if c_coords is None:
             c_coords = np.arange(data.shape[0])
 
         c_axis_name = "c"
-        if axis_names is not None and "c" in axis_names:
+        if axis_names and "c" in axis_names:
             c_axis_name = axis_names["c"]
         c_axis_units = ""
         if axis_units and "c" in axis_units:
