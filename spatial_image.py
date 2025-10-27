@@ -129,13 +129,12 @@ class SpatialImageXDataClass(SpatialImageDataClass):
         axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
     ):
         super().__init__(name)
-        self.data = data
 
         if scale is None:
             scale = {"x": 1.0}
 
         if translation is None:
-            translation = {"x": 0.0}
+            pass
 
         x_axis_name = "x"
         if axis_names and "x" in axis_names:
