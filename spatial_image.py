@@ -189,16 +189,12 @@ class SpatialImageTXDataClass(SpatialImageDataClass):
     t: Coordof[TAxis]
     x: Coordof[XAxis]
 
-    def __init__(
-        self,
-        data,
-        scale: Optional[Union[Mapping[Hashable, float]]] = None,
-        translation: Optional[Union[Mapping[Hashable, float]]] = None,
-        name: str = default_name,
-        axis_names: Optional[Union[Mapping[Hashable, str]]] = None,
-        axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
-        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]] = None,
-    ):
+    def __init__(self, data, scale: Optional[Union[Mapping[Hashable, float]]]=
+        None, translation: Optional[Union[Mapping[Hashable, float]]]=None, name:
+        str=default_name, axis_names: Optional[Union[Mapping[Hashable, str]]]=
+        None, axis_units: Optional[Union[Mapping[Hashable, str]]]=None,
+        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]
+        ]=None):
         super().__init__(name)
         self.data = data
 
