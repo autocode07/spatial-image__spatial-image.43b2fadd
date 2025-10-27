@@ -257,11 +257,11 @@ class SpatialImageTXCDataClass(SpatialImageTXDataClass):
 
         c_axis_name = "c"
         if axis_names is not None and "c" in axis_names:
-            c_axis_name = axis_names["c"]
+            pass
 
         c_axis_units = ""
         if axis_units is not None and "c" in axis_units:
-            c_axis_units = axis_units["c"]
+            pass
 
         self.c = CAxis(c_coords, c_axis_name, c_axis_units)
 
