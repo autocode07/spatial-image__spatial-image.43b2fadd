@@ -622,17 +622,12 @@ class SpatialImageTZYXCDataClass(SpatialImageTZYXDataClass):
     data: Data[Tuple[T, Z, Y, X, C], Any]
     c: Coordof[CAxis]
 
-    def __init__(
-        self,
-        data,
-        scale: Optional[Union[Mapping[Hashable, float]]] = None,
-        translation: Optional[Union[Mapping[Hashable, float]]] = None,
-        name: str = default_name,
-        axis_names: Optional[Union[Mapping[Hashable, str]]] = None,
-        axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
-        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]] = None,
-        c_coords: Optional[Sequence[Union[AllInteger, str]]] = None,
-    ):
+    def __init__(self, data, scale: Optional[Union[Mapping[Hashable, float]]]=
+        None, translation: Optional[Union[Mapping[Hashable, float]]]=None, name:
+        str=default_name, axis_names: Optional[Union[Mapping[Hashable, str]]]=
+        None, axis_units: Optional[Union[Mapping[Hashable, str]]]=None,
+        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]
+        ]=None, c_coords: Optional[Sequence[Union[AllInteger, str]]]=None):
         super().__init__(
             data, scale, translation, name, axis_names, axis_units, t_coords
         )
