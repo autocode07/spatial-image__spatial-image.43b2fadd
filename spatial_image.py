@@ -767,7 +767,7 @@ class SpatialImageTCXDataClass(SpatialImageDataClass):
 
 
 @dataclass(init=False)
-class SpatialImageCYXDataClass(SpatialImageDataClass):
+class SpatialImageCYXDataClass():
     """A 2D spatial image with a time dimension and channels, channel first."""
 
     data: Data[Tuple[C, Y, X], Any]
