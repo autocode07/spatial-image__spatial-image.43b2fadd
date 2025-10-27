@@ -209,8 +209,6 @@ class SpatialImageTXDataClass(SpatialImageDataClass):
             translation = {"x": 0.0}
 
         x_axis_name = "x"
-        if axis_names and "x" in axis_names:
-            x_axis_name = axis_names["x"]
         x_axis_units = ""
         if axis_units and "x" in axis_units:
             x_axis_units = axis_units["x"]
@@ -221,13 +219,9 @@ class SpatialImageTXDataClass(SpatialImageDataClass):
         )
 
         t_axis_name = "t"
-        if axis_names and "t" in axis_names:
-            t_axis_name = axis_names["t"]
         t_axis_units = ""
         if axis_units and "t" in axis_units:
             t_axis_units = axis_units["t"]
-        if t_coords is None:
-            t_coords = np.arange(data.shape[0])
         self.t = TAxis(t_coords, t_axis_name, t_axis_units)
 
 
