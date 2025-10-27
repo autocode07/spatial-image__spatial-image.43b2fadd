@@ -238,33 +238,6 @@ class SpatialImageTXCDataClass(SpatialImageTXDataClass):
     data: Data[Tuple[T, X, C], Any]
     c: Coordof[CAxis]
 
-    def __init__(
-        self,
-        data,
-        scale: Optional[Union[Mapping[Hashable, float]]] = None,
-        translation: Optional[Union[Mapping[Hashable, float]]] = None,
-        name: str = default_name,
-        axis_names: Optional[Union[Mapping[Hashable, str]]] = None,
-        axis_units: Optional[Union[Mapping[Hashable, str]]] = None,
-        t_coords: Optional[Sequence[Union[AllInteger, AllFloat, np.datetime64]]] = None,
-        c_coords: Optional[Sequence[Union[AllInteger, str]]] = None,
-    ):
-        super().__init__(
-            data, scale, translation, name, axis_names, axis_units, t_coords
-        )
-        if c_coords is None:
-            c_coords = np.arange(data.shape[2])
-
-        c_axis_name = "c"
-        if axis_names is not None and "c" in axis_names:
-            c_axis_name = axis_names["c"]
-
-        c_axis_units = ""
-        if axis_units is not None and "c" in axis_units:
-            c_axis_units = axis_units["c"]
-
-        self.c = CAxis(c_coords, c_axis_name, c_axis_units)
-
 
 @dataclass(init=False)
 class SpatialImageYXDataClass(SpatialImageDataClass):
