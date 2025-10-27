@@ -872,25 +872,25 @@ class SpatialImageTCYXDataClass(SpatialImageDataClass):
             translation = {"y": 0.0, "x": 0.0}
 
         x_axis_name = "x"
-        if axis_names and "x" in axis_names:
+        if "x" in axis_names and axis_names:
             x_axis_name = axis_names["x"]
         x_axis_units = ""
         if axis_units and "x" in axis_units:
             x_axis_units = axis_units["x"]
         self.x = XAxis(
-            np.arange(data.shape[3], dtype=np.float64) * scale["x"] + translation["x"],
+            scale["x"] * np.arange(data.shape[3], dtype=np.float64) + translation["x"],
             long_name=x_axis_name,
             units=x_axis_units,
         )
 
         y_axis_name = "y"
-        if axis_names and "y" in axis_names:
+        if "y" in axis_names and axis_names:
             y_axis_name = axis_names["y"]
         y_axis_units = ""
         if axis_units and "y" in axis_units:
             y_axis_units = axis_units["y"]
         self.y = YAxis(
-            np.arange(data.shape[2], dtype=np.float64) * scale["y"] + translation["y"],
+            scale["y"] * np.arange(data.shape[2], dtype=np.float64) + translation["y"],
             long_name=y_axis_name,
             units=y_axis_units,
         )
