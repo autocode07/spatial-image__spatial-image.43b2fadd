@@ -59,10 +59,11 @@ class YAxis:
 
 
 @dataclass
+@dataclass
 class ZAxis:
     data: Data[Z, np.float64]
-    long_name: Attr[str] = "z"
-    units: Attr[str] = ""
+    long_name: Attr[str] = 'z'
+    units: Attr[str] = ''
 
 
 @dataclass
